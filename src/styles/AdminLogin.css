@@ -1,4 +1,3 @@
-
 body {
   background: #121212;
 }
@@ -34,7 +33,7 @@ body {
   margin-bottom: 18px;
   border-radius: 10px;
   border: 1px solid #aa367c;
-  background: rgba(255,255,255,0.08);
+  background: rgba(255, 255, 255, 0.08);
   color: white;
   outline: none;
 }
@@ -48,76 +47,20 @@ body {
   padding: 12px;
   border: none;
   border-radius: 10px;
-  cursor: pointer;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
+  border-radius: 10px;
   background: linear-gradient(90deg, #aa367c, #4a2fbd);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
   transition: 0.3s;
 }
 
 .admin-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 20px rgba(170,54,124,0.6);
 }
 
 .admin-message {
-  margin-top: 18px;
+  margin-top: 14px;
   text-align: center;
-  color: white;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-/* =========================
-   Responsive Design
-========================= */
-
-@media (max-width: 768px){
-
-    .admin-login-card{
-        width:90%;
-        padding:25px;
-    }
-
-    .admin-login-card h2{
-        font-size:28px;
-    }
-
-    .admin-input{
-        padding:11px;
-        font-size:15px;
-    }
-
-    .admin-btn{
-        padding:11px;
-        font-size:15px;
-    }
-
-}
-
-@media (max-width:480px){
-
-    .admin-login-container{
-        padding:20px;
-    }
-
-    .admin-login-card{
-        width:100%;
-        padding:20px;
-        border-radius:16px;
-    }
-
-    .admin-login-card h2{
-        font-size:24px;
-    }
-
+  color: #f8fafc;
 }

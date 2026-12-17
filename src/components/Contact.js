@@ -3,13 +3,12 @@ import { Col, Container, Row } from "react-bootstrap";
 import contact from "../assets/img/contact.png";
 
 export const Contact = () => {
-
   const formInitialDetails = {
     firstName: "",
     lastName: "",
     email: "",
     phone: "",
-    message: ""
+    message: "",
   };
 
   const [formDetails, setFormDetails] = useState(formInitialDetails);
@@ -19,7 +18,7 @@ export const Contact = () => {
   const onFormUpdate = (category, value) => {
     setFormDetails({
       ...formDetails,
-      [category]: value
+      [category]: value,
     });
   };
 
@@ -30,7 +29,6 @@ export const Contact = () => {
     setStatus({});
 
     try {
-
       const response = await fetch("https://personal-portfolio-r2t9.onrender.com/api/contact", {
         method: "POST",
         headers: {
@@ -46,24 +44,22 @@ export const Contact = () => {
       if (response.status === 201) {
         setStatus({
           success: true,
-          message: "Message sent successfully!"
+          message: "Message sent successfully!",
         });
 
         setFormDetails(formInitialDetails);
       } else {
         setStatus({
           success: false,
-          message: result.message || "Something went wrong."
+          message: result.message || "Something went wrong.",
         });
       }
-
     } catch (error) {
-
       setButtonText("Send Message");
 
       setStatus({
         success: false,
-        message: "Server error. Please try again later."
+        message: "Server error. Please try again later.",
       });
 
       console.error(error);
@@ -73,20 +69,16 @@ export const Contact = () => {
   return (
     <section className="contact" id="connect">
       <Container>
-
         <Row className="align-items-center">
-<Col xs={12} md={6} xl={5} style={{ position: "relative", height: "450px" }}>
-  <img src={contact} alt="Robot" className="robot-img" />
-</Col>
+          <Col xs={12} md={6} xl={5} style={{ position: "relative", height: "450px" }}>
+            <img src={contact} alt="Robot" className="robot-img" />
+          </Col>
           <Col md={6}>
             <div className="contact-form-box">
-
               <h2>Get In Touch</h2>
 
               <form onSubmit={handleSubmit}>
-
                 <Row>
-
                   <Col sm={6}>
                     <input
                       type="text"
@@ -147,7 +139,6 @@ export const Contact = () => {
                   </Col>
 
                   <Col>
-
                     <button
                       type="submit"
                       className="contact-btn"
@@ -155,12 +146,10 @@ export const Contact = () => {
                     >
                       {buttonText}
                     </button>
-
                   </Col>
 
                   {status.message && (
                     <Col>
-
                       <p
                         className={
                           status.success
@@ -170,19 +159,13 @@ export const Contact = () => {
                       >
                         {status.message}
                       </p>
-
                     </Col>
                   )}
-
                 </Row>
-
               </form>
-
             </div>
           </Col>
-
         </Row>
-
       </Container>
     </section>
   );

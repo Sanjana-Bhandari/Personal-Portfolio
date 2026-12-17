@@ -10,7 +10,6 @@ import bootstrap1 from "../assets/img/bootstrap1.png";
 import tailwind2 from "../assets/img/tailwind2.png";
 import github3 from "../assets/img/github3.png";
 import uiux1 from "../assets/img/ui-ux1.png";
-// import colorSharp from "../assets/img/color-sharp.png";
 
 export const Skills = () => {
   const responsive = {
@@ -40,7 +39,12 @@ export const Skills = () => {
             <div className="skill-bx">
               <h2>Skills</h2>
               <p>
-                I am a skilled Frontend Developer, specializing in HTML, CSS, JavaScript, React, Bootstrap, and Tailwind, building responsive and dynamic web applications. I combine technical expertise with a strong sense of UI/UX design to create visually appealing and user-friendly interfaces. My goal is to craft websites that are not only functional but also engaging and memorable for every user.
+                I am a MERN Stack Developer experienced in building full-stack
+                web applications using MongoDB, Express.js, React.js, and
+                Node.js alongside HTML5, CSS3, JavaScript (ES6+), Tailwind CSS,
+                Bootstrap, and RESTful APIs. I focus on clean architecture,
+                reliable backend logic, and responsive, intuitive user
+                experiences from database to UI.
               </p>
 
               <Carousel
@@ -51,49 +55,51 @@ export const Skills = () => {
                 className="skill-slider"
               >
                 <div className="item">
-                  <img src={html} alt="Frontend Developer" />
-                  <h5>HTML</h5>
+                  <img src={react2} alt="React.js" />
+                  <h5>REACT.JS</h5>
                 </div>
 
                 <div className="item">
-                  <img src={css1} alt="Brand Identity" />
-                  <h5>CSS</h5>
+                  <img src={javascript1} alt="Node.js & Express" />
+                  <h5>NODE.JS &amp; EXPRESS</h5>
                 </div>
 
                 <div className="item">
-                  <img src={javascript1} alt="Logo Design" />
-                  <h5>JAVASCRIPT</h5>
+                  <img src={github3} alt="MongoDB & Git" />
+                  <h5>MONGODB &amp; GIT</h5>
                 </div>
 
                 <div className="item">
-                  <img src={react2} alt="Web Design" />
-                  <h5>REACT</h5>
+                  <img src={html} alt="REST APIs & HTML5" />
+                  <h5>REST APIs &amp; HTML5</h5>
                 </div>
-                 <div className="item">
-                  <img src={bootstrap1} alt="Web Design" />
+
+                <div className="item">
+                  <img src={tailwind2} alt="Tailwind CSS" />
+                  <h5>TAILWIND CSS</h5>
+                </div>
+
+                <div className="item">
+                  <img src={bootstrap1} alt="Bootstrap" />
                   <h5>BOOTSTRAP</h5>
                 </div>
-                 <div className="item">
-                  <img src={tailwind2} alt="Web Design" />
-                  <h5>TAILWIND</h5>
-                </div>
+
                 <div className="item">
-                  <img src={github3} alt="Web Design" />
-                  <h5>GITHUB</h5>
+                  <img src={css1} alt="CSS3 & Responsive UI" />
+                  <h5>CSS3 &amp; UI</h5>
                 </div>
+
                 <div className="item">
-                  <img src={uiux1} alt="Web Design" />
-                  <h5>UI/UX</h5>
+                  <img src={uiux1} alt="Full-Stack Architecture & UX" />
+                  <h5>FULL-STACK &amp; UX</h5>
                 </div>
               </Carousel>
             </div>
           </Col>
         </Row>
       </Container>
-      {/* Decorative ColorSharp background */}
       <img
         className="background-image-left"
-        // src={colorSharp}
         alt="Background Shape"
       />
     </section>

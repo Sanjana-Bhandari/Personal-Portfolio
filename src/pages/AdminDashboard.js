@@ -16,7 +16,6 @@ const AdminDashboard = () => {
   useEffect(() => {
     const token = localStorage.getItem("token");
 
-    // Agar token nahi hai to login page par bhej do
     if (!token) {
       navigate("/admin/login");
       return;
@@ -26,7 +25,6 @@ const AdminDashboard = () => {
       Authorization: `Bearer ${token}`,
     };
 
-    // Dashboard Count
     fetch("https://personal-portfolio-r2t9.onrender.com/api/admin/dashboard", { headers })
       .then((res) => res.json())
       .then((data) => {
@@ -37,7 +35,6 @@ const AdminDashboard = () => {
         }
       });
 
-    // Contact Messages
     fetch("https://personal-portfolio-r2t9.onrender.com/api/admin/messages", { headers })
       .then((res) => res.json())
       .then((data) => {
@@ -46,7 +43,6 @@ const AdminDashboard = () => {
         }
       });
 
-    // Subscribers
     fetch("https://personal-portfolio-r2t9.onrender.com/api/admin/subscribers", { headers })
       .then((res) => res.json())
       .then((data) => {
@@ -54,7 +50,6 @@ const AdminDashboard = () => {
           setSubscribers(data.subscribers);
         }
       });
-
   }, [navigate]);
 
   const handleLogout = () => {
@@ -67,9 +62,9 @@ const AdminDashboard = () => {
       <h1 className="dashboard-title">Admin Dashboard</h1>
 
       <button
-  onClick={handleLogout}
-  className="logout-btn"
->
+        onClick={handleLogout}
+        className="logout-btn"
+      >
         Logout
       </button>
 
@@ -87,49 +82,49 @@ const AdminDashboard = () => {
 
       <h2>Contact Messages</h2>
 
-<div className="table-container">
-  <table className="dashboard-table">
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Phone</th>
-        <th>Message</th>
-      </tr>
-    </thead>
+      <div className="table-container">
+        <table className="dashboard-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Message</th>
+            </tr>
+          </thead>
 
-    <tbody>
-      {messages.map((msg) => (
-        <tr key={msg._id}>
-          <td>{msg.firstName} {msg.lastName}</td>
-          <td>{msg.email}</td>
-          <td>{msg.phone}</td>
-          <td>{msg.message}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-</div>
+          <tbody>
+            {messages.map((msg) => (
+              <tr key={msg._id}>
+                <td>{msg.firstName} {msg.lastName}</td>
+                <td>{msg.email}</td>
+                <td>{msg.phone}</td>
+                <td>{msg.message}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <h2>Newsletter Subscribers</h2>
 
-<div className="table-container">
-  <table className="dashboard-table">
-    <thead>
-      <tr>
-        <th>Email</th>
-      </tr>
-    </thead>
+      <div className="table-container">
+        <table className="dashboard-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+            </tr>
+          </thead>
 
-    <tbody>
-      {subscribers.map((sub) => (
-        <tr key={sub._id}>
-          <td>{sub.email}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-</div>
+          <tbody>
+            {subscribers.map((sub) => (
+              <tr key={sub._id}>
+                <td>{sub.email}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };

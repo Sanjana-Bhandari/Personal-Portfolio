@@ -35,10 +35,7 @@ const AdminLogin = () => {
 
       if (data.success) {
         localStorage.setItem("token", data.token);
-
         setMessage("✅ Login Successful");
-
-        // Redirect to Dashboard
         navigate("/admin/dashboard");
       } else {
         setMessage("❌ Invalid Email or Password");
@@ -51,38 +48,38 @@ const AdminLogin = () => {
 
   return (
     <div className="admin-login-container">
-  <div className="admin-login-card">
-      <h2>Admin Login</h2>
+      <div className="admin-login-card">
+        <h2>Admin Login</h2>
 
-      <form onSubmit={handleLogin}>
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={formData.email}
-          onChange={handleChange}
-         className="admin-input"
-        />
+        <form onSubmit={handleLogin}>
+          <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            value={formData.email}
+            onChange={handleChange}
+            className="admin-input"
+          />
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-          className="admin-input"
-        />
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            value={formData.password}
+            onChange={handleChange}
+            className="admin-input"
+          />
 
-        <button
-          type="submit"
-         className="admin-btn"
-        >
-          Login
-        </button>
-      </form>
+          <button
+            type="submit"
+            className="admin-btn"
+          >
+            Login
+          </button>
+        </form>
 
-     <p className="admin-message">{message}</p>
-    </div>
+        <p className="admin-message">{message}</p>
+      </div>
     </div>
   );
 };

@@ -2,24 +2,28 @@ import React, { useEffect, useState } from "react";
 import { Col, Container, Row } from "react-bootstrap";
 import { ArrowRightCircle } from "react-bootstrap-icons";
 import frontendImg from "../assets/img/frontend.jpg";
-import 'animate.css';
-import TrackVisibility from 'react-on-screen';
+import "animate.css";
+import TrackVisibility from "react-on-screen";
 
 export const Banner = () => {
   const [loopNum, setLoopNum] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  const toRotate = ["Frontend Developer", "UI/UX Designer"];
+  const toRotate = [
+    "MERN Stack Developer",
+    "Full-Stack Web Developer",
+    "React & Node.js Developer",
+  ];
   const [text, setText] = useState("");
   const [delta, setDelta] = useState(300 - Math.random() * 100);
   const period = 2000;
 
- useEffect(() => {
-  const ticker = setInterval(() => {
-    tick();
-  }, delta);
+  useEffect(() => {
+    const ticker = setInterval(() => {
+      tick();
+    }, delta);
 
-  return () => clearInterval(ticker);
-}, [text, delta]);
+    return () => clearInterval(ticker);
+  }, [text, delta]);
 
   const tick = () => {
     let i = loopNum % toRotate.length;
@@ -44,13 +48,20 @@ export const Banner = () => {
     }
   };
 
+  const handleConnectClick = () => {
+    const connectEl = document.getElementById("connect");
+    if (connectEl) {
+      connectEl.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <section className="banner" id="home">
       <Container>
         <Row className="align-items-center">
           <Col xs={12} md={6} xl={7}>
             <TrackVisibility>
-              {({ isVisible }) =>
+              {({ isVisible }) => (
                 <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
                   <span className="tagline">Welcome to my Portfolio</span>
 
@@ -59,21 +70,22 @@ export const Banner = () => {
                   </h2>
 
                   <p>
-                    “Frontend Developer and UI/UX Designer crafting responsive,
-                    user-friendly, and visually appealing web experiences that
-                    blend clean code with intuitive design.”
+                    “MERN Stack Developer building scalable, responsive, and
+                    end-to-end web applications with MongoDB, Express.js,
+                    React.js, and Node.js—combining clean REST APIs with
+                    intuitive, user-friendly interfaces.”
                   </p>
 
-                  <button onClick={() => console.log("connect")}>
+                  <button onClick={handleConnectClick}>
                     Let's Connect <ArrowRightCircle size={25} />
                   </button>
                 </div>
-              }
+              )}
             </TrackVisibility>
           </Col>
 
           <Col xs={12} md={6} xl={5}>
-           <img src={frontendImg} alt="Sanjana" className="img-fluid" />
+            <img src={frontendImg} alt="Sanjana" className="img-fluid" />
           </Col>
         </Row>
       </Container>

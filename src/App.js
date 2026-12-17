@@ -13,7 +13,6 @@ import { Footer } from "./components/Footer";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 
-// Portfolio Home Component
 function HomePage() {
   return (
     <div className="App">
@@ -31,10 +30,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Portfolio */}
         <Route path="/" element={<HomePage />} />
-
-        {/* Admin Login */}
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
       </Routes>

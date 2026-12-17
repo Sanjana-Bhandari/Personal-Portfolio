@@ -14,32 +14,32 @@ export const Projects = () => {
   const projects = [
     {
       title: "Beauty Parlour Management System",
-      description: "Frontend Development using HTML, CSS & Bootstrap",
+      description: "Full-Stack & Web App with React, Node.js, Express & MongoDB",
       imgUrl: beautyparlour,
     },
     {
       title: "Consultancy Website",
-      description: "Responsive website built with HTML, CSS, Bootstrap, JavaScript",
+      description: "Responsive web platform with React, REST APIs & JavaScript",
       imgUrl: consultancy,
     },
     {
       title: "News Portal",
-      description: "Dynamic portal using React, Tailwind & JS",
+      description: "Dynamic full-stack portal using React, Node.js & Tailwind",
       imgUrl: newsportal,
     },
     {
       title: "Personal Portfolio",
-      description: "Showcasing projects with React, Tailwind, CSS, JavaScript",
+      description: "MERN stack portfolio with Admin Dashboard, React & Tailwind",
       imgUrl: portfolio,
     },
     {
       title: "Launch Your Career in Digital Marketing",
-      description: "Frontend & UI Design using HTML, CSS & JS",
+      description: "Interactive web app & UI built with React, JS & Modern CSS",
       imgUrl: digitalmarketing,
     },
     {
       title: "IMAGE UI",
-      description: "Frontend Development using HTML, CSS & Bootstrap",
+      description: "Responsive interface & component system with React & CSS",
       imgUrl: marketing,
     },
   ];
@@ -49,8 +49,6 @@ export const Projects = () => {
       <Container>
         <Row>
           <Col>
-
-            {/* ✅ TrackVisibility Proper Structure */}
             <TrackVisibility>
               {({ isVisible }) => (
                 <div
@@ -60,10 +58,9 @@ export const Projects = () => {
                 >
                   <h2>Projects</h2>
                   <p>
-                    I have worked on various frontend projects focusing on clean UI,
-                    responsive layouts, and smooth user experience. These projects
-                    showcase my skills in React, Bootstrap, and modern web design
-                    practices.
+                    I have built web and full-stack MERN projects focusing on
+                    clean component architecture, RESTful API integration,
+                    responsive layouts, and smooth user experiences.
                   </p>
                 </div>
               )}
@@ -98,21 +95,15 @@ export const Projects = () => {
                 </Tab.Pane>
 
                 <Tab.Pane eventKey="second">
-                  
                 </Tab.Pane>
 
                 <Tab.Pane eventKey="third">
-                  
                 </Tab.Pane>
-
               </Tab.Content>
             </Tab.Container>
-
           </Col>
         </Row>
       </Container>
-
-     
     </section>
   );
 };
